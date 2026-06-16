@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c3b78" />
+    <title>FBLA Launchpad</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <div class="brand-mark">FL</div>
+          <div>
+            <strong>FBLA Launchpad</strong>
+            <span>Aim. Lead. Launch.</span>
+          </div>
+        </div>
+        <nav id="nav" class="nav"></nav>
+        <button id="boothModeBtn" class="booth-toggle" type="button">
+          <i data-lucide="presentation"></i>
+          Booth Mode
+        </button>
+      </aside>
+
+      <main class="main">
+        <section id="home" class="screen active">
+          <div class="hero">
+            <img src="assets/launchpad-hero.png" alt="Student recruitment booth with target board and tablet" />
+            <div class="hero-overlay">
+              <p class="eyebrow">South Brunswick FBLA</p>
+              <h1>Find Your FBLA Path</h1>
+              <p>Discover your path in leadership, competition, service, and business.</p>
+              <div class="hero-actions">
+                <button class="primary" data-screen="quiz" type="button"><i data-lucide="target"></i>Take MarkMatch</button>
+                <button class="secondary" data-screen="join" type="button"><i data-lucide="send"></i>Join Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-grid">
+            <button data-screen="quiz" type="button"><i data-lucide="sparkles"></i><span>Take the Quiz</span></button>
+            <button data-screen="pathway" type="button"><i data-lucide="route"></i><span>Explore Your Path</span></button>
+            <button data-screen="impact" type="button"><i data-lucide="bar-chart-3"></i><span>Chapter Impact</span></button>
+            <button data-screen="events" type="button"><i data-lucide="calendar-days"></i><span>Upcoming Events</span></button>
+          </div>
+
+          <div class="dashboard-row">
+            <article class="panel">
+              <div class="panel-title">
+                <h2>QR Landing Flow</h2>
+                <i data-lucide="qr-code"></i>
+              </div>
+              <div class="flow">
+                <span>Scan QR</span><span>Quiz</span><span>Result</span><span>Join</span><span>Follow Up</span>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h2>Most Valuable Features</h2>
+                <i data-lucide="badge-check"></i>
+              </div>
+              <ul class="check-list">
+                <li>Personal MarkMatch result</li>
+                <li>Competition recommendations</li>
+                <li>Digital Make Your Mark Wall</li>
+                <li>Officer recruitment analytics</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="quiz" class="screen">
+          <div class="section-heading">
+            <p class="eyebrow">MarkMatch Quiz</p>
+            <h1>What kind of FBLA member are you?</h1>
+          </div>
+          <div class="quiz-layout">
+            <div class="quiz-card">
+              <div class="progress"><span id="quizProgress"></span></div>
+              <h2 id="questionText"></h2>
+              <div id="answers" class="answers"></div>
+            </div>
+            <aside class="hint-panel">
+              <i data-lucide="timer-reset"></i>
+              <h3>60-second booth version</h3>
+              <p>Students tap through four quick questions and instantly get a type, path, and join prompt.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section id="result" class="screen">
+          <div id="resultCard" class="result-card"></div>
+        </section>
+
+        <section id="pathway" class="screen">
+          <div class="section-heading">
+            <p class="eyebrow">Personalized Pathway</p>
+            <h1 id="pathTitle">Your FBLA Path</h1>
+          </div>
+          <div class="pathway-grid">
+            <article class="panel">
+              <div class="timeline" id="pathSteps"></div>
+              <button id="savePath" class="primary" type="button"><i data-lucide="bookmark"></i>Save This Path</button>
+            </article>
+            <article class="panel">
+              <div class="panel-title"><h2>Recommended For You</h2><i data-lucide="compass"></i></div>
+              <div id="pathRecs" class="tag-cloud"></div>
+              <h3>Skills gained</h3>
+              <div id="pathSkills" class="tag-cloud muted"></div>
+              <blockquote id="pathQuote"></blockquote>
+            </article>
+          </div>
+        </section>
+
+        <section id="competitions" class="screen">
+          <div class="section-heading">
+            <p class="eyebrow">Competition Explorer</p>
+            <h1>Browse events by interest</h1>
+          </div>
+          <div id="categoryTabs" class="tabs"></div>
+          <div id="eventsGrid" class="event-grid"></div>
+        </section>
+
+        <section id="impact" class="screen">
+          <div class="section-heading">
+            <p class="eyebrow">Chapter Impact</p>
+            <h1>What makes SB FBLA stand out</h1>
+          </div>
+          <div class="impact-grid" id="impactGrid"></div>
+        </section>
+
+        <section id="wall" class="screen">
+          <div class="section-heading">
+            <p class="eyebrow">Make Your Mark Wall</p>
+            <h1>What mark do you want to make?</h1>
+          </div>
+          <form id="markForm" class="mark-form">
+            <input id="markText" maxlength="90" placeholder="I want to..." required />
+            <select id="markCategory">
+              <option>Create</option>
+              <option>Lead</option>
+              <option>Solve</option>
+              <option>Inspire</option>
+              <option>Build</option>
+            </select>
+            <button class="primary" type="submit"><i data-lucide="plus"></i>Add Note</button>
+          </form>
+          <div id="stickyWall" class="sticky-wall"></div>
+        </section>
+
+        <section id="events" class="screen">
+          <div class="section-heading">
+            <p class="eyebrow">Events</p>
+            <h1>Upcoming chapter touchpoints</h1>
+          </div>
+          <div id="calendar" class="calendar-list"></div>
+        </section>
+
+        <section id="join" class="screen">
+          <div class="section-heading">
+            <p class="eyebrow">Join Interest List</p>
+            <h1>Keep the conversation going</h1>
+          </div>
+          <div class="join-grid">
+            <form id="joinForm" class="panel form-panel">
+              <label>Name<input id="studentName" required /></label>
+              <label>Email<input id="studentEmail" type="email" required /></label>
+              <label>Top interest<select id="studentInterest"></select></label>
+              <button class="primary" type="submit"><i data-lucide="send"></i>Submit Interest</button>
+              <p id="joinStatus" class="status"></p>
+            </form>
+            <article class="panel qr-panel">
+              <div class="fake-qr" aria-label="QR code mockup"></div>
+              <h2>Scan. Match. Join.</h2>
+              <p>Place this QR code on the booth so students land directly in FBLA Launchpad.</p>
+              <button id="shareResult" class="secondary" type="button"><i data-lucide="share-2"></i>Share Your Mark</button>
+            </article>
+          </div>
+        </section>
+
+        <section id="analytics" class="screen">
+          <div class="section-heading">
+            <p class="eyebrow">Officer Dashboard</p>
+            <h1>Recruitment Analytics</h1>
+          </div>
+          <div id="analyticsGrid" class="analytics-grid"></div>
+        </section>
+
+        <section id="booth" class="screen booth-screen">
+          <div>
+            <p class="eyebrow">Booth Mode</p>
+            <h1>Welcome to SB FBLA</h1>
+            <p>Choose a quick action to start.</p>
+          </div>
+          <div class="booth-actions">
+            <button data-screen="quiz" type="button"><i data-lucide="target"></i>Take the 60-second Quiz</button>
+            <button data-screen="wall" type="button"><i data-lucide="sticky-note"></i>Leave Your Mark</button>
+            <button data-screen="join" type="button"><i data-lucide="clipboard-list"></i>Join Interest List</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
